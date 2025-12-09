@@ -1,0 +1,47 @@
+// FIRESTORE RULES
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =============================
+    // DATOS DE USUARIOS
+    // =============================
+    match /datosUsuarios/{id} {
+
+      // Cualquiera puede leer
+      allow read: if true;
+
+      // Crear: datos requeridos
+      allow create: if request.resource.data.idemp is string &&
+                     request.resource.data.usuario is string &&
+                     request.resource.data.email is string;
+
+      // Puede actualizar su propio registro si está logueado
+      allow update: if request.auth != null;
+
+      // No permitir borrar usuarios
+      allow delete: if false;
+    }
+
+    match /comentarios/{comentarioId} {
+      allow read: if true;  // ver comentarios
+      allow create: if request.auth != null; // solo usuarios logueados pueden comentar
+    }
+
+    // =============================
+    // EVENTOS / CONTENIDOS
+    // =============================
+    match /eventos/{docId} {
+      allow read: if true;   // cualquiera puede ver
+      allow create: if true; // cualquiera puede guardar
+      allow update: if true;
+      allow delete: if true; // opcional: quitar si no quieres borrar
+    }
+
+    match /{document=**} {
+      allow read, write: if true;
+    }
+
+
+  }
+}

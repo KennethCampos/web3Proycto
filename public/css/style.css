@@ -1,0 +1,172 @@
+/* === TEMA NETFLIX === */
+:root {
+  --bg: #000;
+  --text: #7a7777;
+  --red: #e50914;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  padding-top: 70px;
+}
+
+/* NAVBAR tipo Netflix */
+.header .navbar {
+  background-color: #000 !important;
+  border-bottom: 1px solid #222;
+}
+
+.header .navbar * {
+  color: var(--text) !important;
+}
+
+/* TITULOS DE CATEGORÍA */
+.tituloCategoria {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 10px;
+  padding-left: 10px;
+}
+
+/* Botón VER TODO */
+.btnVerTodo {
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btnVerTodo:hover {
+  background: #b0060f;
+}
+
+/* === FILAS HORIZONTALES (Netflix-like) === */
+.scrollCategoria,
+.fila {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar discreto */
+.scrollCategoria::-webkit-scrollbar,
+.fila::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollCategoria::-webkit-scrollbar-thumb,
+.fila::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 5px;
+}
+
+/* === CARDS DE ITEMS === */
+.item {
+  width: 150px;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+/* EFECTO ZOOM COMO NETFLIX */
+.item:hover {
+  transform: scale(1.13);
+  z-index: 2;
+}
+
+/* === IMÁGENES === */
+.imgItem {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* TITULO BAJO LA IMAGEN */
+.nombreItem {
+  text-align: center;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #bbb;
+  font-weight: 600;
+}
+
+/* Estilo Ver Todo (grid) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px;
+  padding: 15px;
+}
+
+/* CARRUSEL DE PROMOCIONES */
+#contenedor-promociones img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Corregir caja de comentarios */
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background-color: #111 !important; /* Fondo oscuro estilo Netflix */
+  color: #db1515 !important; /* Texto blanco */
+  border: 1px solid #333 !important;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+/* Centrar la página de detalle */
+.detalleContainer {
+  max-width: 900px;
+  margin: 0 auto; /* ← centra todo */
+  padding: 20px;
+}
+
+/* Estilos para cada comentario mostrado */
+.comentarioItem {
+  background-color: #222 !important; /* Negro estilo Netflix */
+  color: #991717 !important; /* Letras blancas */
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* Contenedor general donde se LISTAN los comentarios */
+#contenedor-comentarios,
+.comentariosLista,
+.comentariosContainer {
+  background-color: #000 !important; /* Fondo negro */
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* Cada comentario individual */
+.comentarioItem,
+.comentario,
+.comentBox {
+  background-color: #111 !important; /* Negro más claro para contraste */
+  color: #fff !important; /* Texto blanco */
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}

@@ -1,0 +1,35 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Portadas de libros
+    match /portadasLibros/{archivo} {
+      allow read: if true;   // cualquiera puede ver
+      allow write: if true;  // cualquiera puede subir
+    }
+
+    // Portadas de películas
+    match /caratulas/{archivo} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Afiches conciertos
+    match /afichesConciertos/{archivo} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Afiches "otros"
+    match /afichesOtros/{archivo} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Cualquier otra carpeta
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
